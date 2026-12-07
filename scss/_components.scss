@@ -1,0 +1,184 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ───── Tugmalar ─────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $s2;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+  &:active { transform: translateY(1px); }
+  &--solid {
+    background: var(--btn);
+    color: var(--btn-ink);
+    &:hover { filter: brightness(1.12); }
+  }
+  &--outline {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+    &:hover { border-color: var(--primary); }
+  }
+  &--chalk {
+    background: $chalk-yellow;
+    color: #2a2208;
+    &:hover { background: #f7e18d; }
+  }
+  &--ghost-chalk {
+    border-color: rgba(244, 241, 230, 0.55);
+    color: $chalk;
+    &:hover { background: rgba(244, 241, 230, 0.12); }
+  }
+  &--danger {
+    border-color: var(--danger);
+    background: transparent;
+    color: var(--danger);
+    &:hover { background: var(--danger); color: #fff; }
+  }
+  &--small {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  &[disabled] { opacity: 0.55; cursor: not-allowed; }
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// ───── Rasm o'rniga qo'yiladigan belgi ─────
+.ph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+  font-size: 2.6rem;
+  color: var(--primary);
+  background: linear-gradient(135deg, var(--ph-1), var(--ph-2));
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--ph-1);
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// ───── Modal va lightbox ─────
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: $s4;
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 14, 11, 0.74);
+  }
+  &__panel {
+    position: relative;
+    width: 100%;
+    max-width: 46rem;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: $radius;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    &:focus { outline: none; }
+  }
+  &__close {
+    position: absolute;
+    top: $s3;
+    right: $s3;
+    z-index: 2;
+    background: var(--surface);
+  }
+  &--light &__panel {
+    max-width: 70rem;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  &--light &__close { top: -3rem; right: 0; background: var(--surface); }
+}
+
+.article {
+  &__media { aspect-ratio: 16 / 9; }
+  &__body { padding: $s5; @include md { padding: $s6; } }
+  &__date { color: var(--muted); font-size: 0.9rem; margin-bottom: $s2; }
+  h3 { font-size: 1.6rem; }
+  p { white-space: pre-line; }
+}
+
+.lightbox {
+  position: relative;
+  display: grid;
+  gap: $s3;
+  figure { margin: 0; }
+  img {
+    margin-inline: auto;
+    max-height: 76vh;
+    width: auto;
+    border-radius: $radius-sm;
+  }
+  figcaption {
+    margin-top: $s3;
+    text-align: center;
+    color: #fff;
+  }
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: var(--surface);
+    &--prev { left: $s2; }
+    &--next { right: $s2; }
+  }
+}
+
+// ───── Xabarlar (toast) ─────
+.toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: $s4;
+  z-index: 120;
+  display: grid;
+  gap: $s2;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 28rem;
+  pointer-events: none;
+}
+
+.toast {
+  padding: $s3 $s4;
+  border-radius: 8px;
+  background: $board-deep;
+  color: $chalk;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  border-left: 5px solid $chalk-yellow;
+  &--err { border-left-color: #ff8a80; }
+  &--ok { border-left-color: #6fd29c; }
+}

@@ -1,0 +1,251 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ───── Kirish oynasi ─────
+.login {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: $s4;
+  &__card {
+    width: 100%;
+    max-width: 25rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: $radius;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  &__board {
+    padding: $s5;
+    background: linear-gradient(180deg, var(--board), var(--board-deep));
+    color: $chalk;
+    border-bottom: 6px solid $wood-dark;
+    h1 {
+      margin: 0;
+      font-family: $font-chalk;
+      font-size: 2.4rem;
+      color: $chalk-yellow;
+    }
+    p { margin: 0; opacity: 0.85; }
+  }
+  &__form { display: grid; gap: $s4; padding: $s5; }
+}
+
+// ───── Admin maketi ─────
+.adm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  @include lg { grid-template-columns: 16rem minmax(0, 1fr); }
+  &__side {
+    min-width: 0;
+    background: $board-deep;
+    color: $chalk;
+    @include lg {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 6px solid $wood-dark;
+    }
+  }
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: $s3;
+    padding: $s4;
+    font-family: $font-head;
+    font-weight: 800;
+    font-size: 1.15rem;
+    svg { width: 2.2rem; height: 2.2rem; color: $chalk-yellow; }
+  }
+  &__nav {
+    display: flex;
+    gap: $s1;
+    overflow-x: auto;
+    padding: 0 $s3 $s3;
+    @include lg { display: grid; padding: $s2 $s3 $s5; overflow: visible; }
+    button {
+      flex: none;
+      padding: 0.65rem $s3;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(244, 241, 230, 0.82);
+      font-weight: 700;
+      text-align: left;
+      &:hover { background: rgba(255, 255, 255, 0.08); }
+      &.is-active {
+        background: rgba(255, 255, 255, 0.13);
+        color: #fff;
+        box-shadow: inset 3px 0 0 $chalk-yellow;
+      }
+    }
+  }
+  &__main { padding: $s4; min-width: 0; @include md { padding: $s6; } }
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $s3;
+    margin-bottom: $s5;
+    h1 { margin: 0 auto 0 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+  }
+}
+
+.panel {
+  max-width: 54rem;
+  margin-bottom: $s5;
+  padding: $s5;
+  border: 1px solid var(--line);
+  border-radius: $radius;
+  background: var(--surface);
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $s3;
+    margin-bottom: $s4;
+    h2 { margin: 0; font-size: 1.3rem; }
+  }
+  &__note { color: var(--muted); font-size: 0.92rem; }
+}
+
+// ───── Ro'yxat ─────
+.list {
+  display: grid;
+  gap: $s2;
+  &__row {
+    display: grid;
+    grid-template-columns: 3.6rem 1fr;
+    align-items: center;
+    gap: $s3;
+    padding: $s2;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    @include sm { grid-template-columns: 3.6rem 1fr auto; }
+  }
+  &__thumb {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--ph-1);
+    .ph { min-height: 0; font-size: 1.5rem; }
+  }
+  &__title { margin: 0; font-weight: 700; word-break: break-word; }
+  &__sub { margin: 0; color: var(--muted); font-size: 0.88rem; }
+  &__actions { display: flex; flex-wrap: wrap; gap: $s1; grid-column: 1 / -1; @include sm { grid-column: auto; } }
+}
+
+// ───── Formalar ─────
+.form {
+  display: grid;
+  gap: $s4;
+  &[data-active="uz"] .ml:not([data-l="uz"]),
+  &[data-active="ru"] .ml:not([data-l="ru"]),
+  &[data-active="en"] .ml:not([data-l="en"]) { display: none; }
+}
+
+.fieldset {
+  display: grid;
+  gap: $s4;
+  margin: 0;
+  padding: $s4;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  legend { padding: 0 $s2; font-weight: 800; font-family: $font-head; }
+}
+
+.field {
+  display: grid;
+  gap: $s1;
+  &__label { font-weight: 700; font-size: 0.95rem; }
+  &__req { color: var(--danger); }
+  &__err { color: var(--danger); font-size: 0.88rem; margin: 0; }
+}
+
+.input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  &:focus { border-color: var(--primary); }
+  &.has-error { border-color: var(--danger); }
+}
+
+textarea.input { min-height: 7rem; resize: vertical; }
+
+.lang-tabs {
+  display: flex;
+  gap: $s1;
+  button {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    font-weight: 700;
+    &.is-active { background: var(--btn); color: var(--btn-ink); border-color: transparent; }
+  }
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: $s2; }
+
+// ───── Rasm maydoni (havola / yo'l / qurilmadan) ─────
+.imgfield {
+  display: grid;
+  gap: $s2;
+  &__drop {
+    display: grid;
+    gap: $s3;
+    padding: $s3;
+    border: 2px dashed var(--line);
+    border-radius: 8px;
+    @include sm { grid-template-columns: 10rem 1fr; align-items: start; }
+    &.is-over { border-color: var(--primary); background: var(--surface-2); }
+  }
+  &__preview {
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__side { display: grid; gap: $s2; align-content: start; }
+  &__hint { margin: 0; color: var(--muted); font-size: 0.88rem; }
+}
+
+// ───── Xotira ko'rsatkichi ─────
+.usage {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  &__bar { height: 100%; width: var(--w, 0%); background: var(--primary); transition: width 0.3s ease; }
+}
+
+.login__tools {
+  position: absolute;
+  top: $s4;
+  right: $s4;
+  display: flex;
+  gap: $s2;
+}
+
+.adm__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $s2;
+}
+
+.adm__foot { padding: $s3; @include lg { margin-top: auto; } }

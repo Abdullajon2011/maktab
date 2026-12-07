@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43-maktab | Angren shahri</title>
+  <meta name="description" content="Angren shahridagi 43-umumiy o‘rta ta’lim maktabi rasmiy sayti: yangiliklar, o‘qituvchilar, galereya, yutuqlar va aloqa.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l18 6v15c0 10-8 17-18 21C14 41 6 34 6 24V9z' fill='%231d5a47'/%3E%3Ctext x='24' y='31' font-family='Georgia,serif' font-size='19' font-weight='700' text-anchor='middle' fill='%23f2d46b'%3E43%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+  <!-- Mavzu va tilni sahifa chizilishidan oldin o'rnatadi (miltillashning oldini oladi) -->
+  <script>
+    try {
+      var d = document.documentElement;
+      d.dataset.theme = localStorage.getItem("school43_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      d.lang = localStorage.getItem("school43_lang") || "uz";
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Asosiy tarkibga o‘tish</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="#home">
+        <span class="brand__mark" id="brandMark"></span>
+        <span class="brand__text">
+          <strong id="brandName">43-maktab</strong>
+          <small data-i18n="brand.city">Angren shahri</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Asosiy menyu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about" data-i18n="nav.about">Maktab</a></li>
+          <li><a class="nav__link" href="#news" data-i18n="nav.news">Yangiliklar</a></li>
+          <li><a class="nav__link" href="#teachers" data-i18n="nav.teachers">O‘qituvchilar</a></li>
+          <li><a class="nav__link" href="#gallery" data-i18n="nav.gallery">Galereya</a></li>
+          <li><a class="nav__link" href="#achievements" data-i18n="nav.achievements">Yutuqlar</a></li>
+          <li><a class="nav__link" href="#schedule" data-i18n="nav.schedule">Jadval</a></li>
+          <li><a class="nav__link" href="#contact" data-i18n="nav.contact">Aloqa</a></li>
+        </ul>
+      </nav>
+
+      <div class="tools">
+        <div class="lang" role="group" data-i18n-aria="ui.lang" aria-label="Til">
+          <button class="lang__btn" type="button" data-lang="uz" aria-pressed="true">UZ</button>
+          <button class="lang__btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" type="button" data-theme-btn data-i18n-aria="ui.theme" aria-label="Rejimni almashtirish"></button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" data-i18n-aria="ui.menu" aria-label="Menyu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Bosh sahifa: maktab doskasi -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="board">
+          <div class="board__surface">
+            <span class="chalk-note chalk-note--1" aria-hidden="true">a² + b² = c²</span>
+            <span class="chalk-note chalk-note--2" aria-hidden="true">π ≈ 3,14</span>
+            <span class="chalk-note chalk-note--3" aria-hidden="true">E = mc²</span>
+
+            <div class="board__copy">
+              <p class="board__kicker" id="heroName"></p>
+              <h1 class="board__title" id="heroShort"></h1>
+              <p class="board__slogan" id="heroSlogan"></p>
+              <div class="board__actions">
+                <a class="btn btn--chalk" href="#about" data-i18n="hero.about">Maktab haqida</a>
+                <a class="btn btn--ghost-chalk" href="#news" data-i18n="hero.news">So‘nggi yangiliklar</a>
+              </div>
+            </div>
+
+            <figure class="board__art" id="heroArt"></figure>
+            <ul class="board__stats" id="heroStats"></ul>
+          </div>
+          <div class="board__tray" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Maktab haqida -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head"><h2 data-i18n="about.title">Maktab haqida</h2></div>
+        <div class="about">
+          <div class="about__text">
+            <div class="prose" id="aboutText"></div>
+            <div id="missionBox">
+              <h3 data-i18n="about.mission">Maqsad va vazifalarimiz</h3>
+              <div class="prose" id="missionText"></div>
+            </div>
+          </div>
+          <figure class="about__photo" id="aboutPhoto" hidden></figure>
+          <aside class="letter" id="director" hidden></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yangiliklar -->
+    <section class="section section--alt" id="news">
+      <div class="container">
+        <div class="section__head"><h2 data-i18n="news.title">Yangiliklar</h2></div>
+        <div class="cards" id="newsList"></div>
+        <div class="section__more">
+          <button class="btn btn--outline" id="newsToggle" type="button" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- O'qituvchilar -->
+    <section class="section" id="teachers">
+      <div class="container">
+        <div class="section__head"><h2 data-i18n="teachers.title">O‘qituvchilarimiz</h2></div>
+        <div class="teachers" id="teacherList"></div>
+      </div>
+    </section>
+
+    <!-- Galereya -->
+    <section class="section section--alt" id="gallery">
+      <div class="container">
+        <div class="section__head"><h2 data-i18n="gallery.title">Galereya</h2></div>
+        <div class="gallery" id="galleryList"></div>
+      </div>
+    </section>
+
+    <!-- Yutuqlar -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section__head"><h2 data-i18n="achievements.title">Yutuqlarimiz</h2></div>
+        <div class="timeline" id="achvList"></div>
+      </div>
+    </section>
+
+    <!-- Qo'ng'iroq jadvali -->
+    <section class="section section--alt" id="schedule">
+      <div class="container">
+        <div class="section__head"><h2 data-i18n="schedule.title">Qo‘ng‘iroq jadvali</h2></div>
+        <div class="table-wrap" id="bellsTable">
+          <table class="bells">
+            <thead><tr><th data-i18n="schedule.lesson">Dars</th><th data-i18n="schedule.time">Vaqt</th></tr></thead>
+            <tbody id="bellsBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="bellsEmpty" data-i18n="ui.empty" hidden></p>
+      </div>
+    </section>
+
+    <!-- Aloqa -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section__head"><h2 data-i18n="contact.title">Bog‘lanish</h2></div>
+        <div class="contact">
+          <div>
+            <dl class="contact__list" id="contactList"></dl>
+            <div class="contact__social" id="socialList"></div>
+            <p style="margin-top:1rem"><a class="btn btn--solid" id="mapLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="contact.map">Xaritada ochish</a></p>
+          </div>
+          <iframe class="contact__map" id="mapFrame" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p id="footerRights"></p>
+      <p><a href="admin.html" data-i18n="footer.admin">Admin panel</a></p>
+    </div>
+  </footer>
+
+  <!-- Modal (yangilik va galereya uchun) -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" id="modalPanel" tabindex="-1">
+      <button class="icon-btn modal__close" id="modalClose" type="button" data-close data-i18n-aria="ui.close" aria-label="Yopish"></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <button class="icon-btn to-top" id="toTop" type="button" data-i18n-aria="ui.top" aria-label="Yuqoriga"></button>
+  <div class="toast-host" id="toasts" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

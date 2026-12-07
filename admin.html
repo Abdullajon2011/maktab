@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin panel | 43-maktab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l18 6v15c0 10-8 17-18 21C14 41 6 34 6 24V9z' fill='%231d5a47'/%3E%3Ctext x='24' y='31' font-family='Georgia,serif' font-size='19' font-weight='700' text-anchor='middle' fill='%23f2d46b'%3E43%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+  <script>
+    try {
+      var d = document.documentElement;
+      d.dataset.theme = localStorage.getItem("school43_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      d.lang = localStorage.getItem("school43_lang") || "uz";
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+  <div id="app"></div>
+  <div class="toast-host" id="toasts" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

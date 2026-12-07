@@ -1,0 +1,13 @@
+{
+  "name": "maktab43",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Angren shahri 43-maktab sayti (HTML, SCSS, JS)",
+  "scripts": {
+    "sass": "sass scss/main.scss css/style.css --no-source-map",
+    "sass:watch": "sass scss/main.scss css/style.css --no-source-map --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

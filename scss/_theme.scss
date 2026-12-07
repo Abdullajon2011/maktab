@@ -1,0 +1,46 @@
+// Yorug' va qorong'u mavzu: faqat CSS o'zgaruvchilari almashadi.
+:root {
+  color-scheme: light;
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --surface-2: #e9f0ec;
+  --text: #15221e;
+  --muted: #52635c;
+  --line: #d3ddd8;
+  --primary: #1d5a47;
+  --btn: #1d5a47;
+  --btn-ink: #ffffff;
+  --accent: #f2c14e;
+  --accent-ink: #2b2100;
+  --danger: #b3261e;
+  --ok: #1f7a4d;
+  --header-bg: rgba(244, 247, 245, 0.92);
+  --shadow: 0 1px 2px rgba(20, 40, 32, 0.06), 0 8px 22px rgba(20, 40, 32, 0.08);
+  --board: #1e3d36;
+  --board-deep: #16302a;
+  --ph-1: #cfe3da;
+  --ph-2: #eaf2ee;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1815;
+  --surface: #15241f;
+  --surface-2: #1a2c26;
+  --text: #e7efe9;
+  --muted: #9db0a8;
+  --line: #28413a;
+  --primary: #86dcb0;
+  --btn: #2d8766;
+  --btn-ink: #ffffff;
+  --accent: #f2c14e;
+  --accent-ink: #2b2100;
+  --danger: #ff8a80;
+  --ok: #6fd29c;
+  --header-bg: rgba(14, 24, 21, 0.9);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 26px rgba(0, 0, 0, 0.35);
+  --board: #173129;
+  --board-deep: #10241e;
+  --ph-1: #1f362f;
+  --ph-2: #162720;
+}

@@ -1,0 +1,207 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// ───── Sarlavha ─────
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: $s2;
+    height: $header-h;
+    @include sm { gap: $s3; }
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $s3;
+  margin-right: auto;
+  text-decoration: none;
+  color: var(--text);
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    color: var(--primary);
+    @include sm { width: 2.6rem; height: 2.6rem; }
+    svg { width: 100%; height: 100%; }
+  }
+  &__text {
+    display: grid;
+    line-height: 1.15;
+    strong { font-family: $font-head; font-size: 1.1rem; white-space: nowrap; }
+    small { display: none; color: var(--muted); font-size: 0.8rem; @include sm { display: block; } }
+  }
+}
+
+.nav {
+  position: fixed;
+  top: $header-h;
+  left: 0;
+  right: 0;
+  display: none;
+  max-height: calc(100vh - #{$header-h});
+  overflow-y: auto;
+  padding: $s3 $s4 $s5;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  &.is-open { display: block; }
+  @include nav-wide {
+    position: static;
+    display: block;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  &__list {
+    display: grid;
+    gap: $s1;
+    @include nav-wide {
+      display: flex;
+      gap: $s1;
+    }
+  }
+  &__link {
+    display: block;
+    padding: $s3 $s3;
+    border-radius: $radius-sm;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    &:hover { background: var(--surface-2); }
+    &.is-active {
+      color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--accent);
+      border-radius: 0;
+    }
+  }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: $s1;
+  @include sm { gap: $s2; }
+}
+
+.lang {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: $radius-sm;
+  overflow: hidden;
+  &__btn {
+    min-width: 2rem;
+    height: 2.2rem;
+    padding: 0 0.3rem;
+    border: 0;
+    background: transparent;
+    font-size: 0.8rem;
+    @include sm { min-width: 2.4rem; height: 2.4rem; padding: 0 $s2; }
+    font-weight: 700;
+    color: var(--muted);
+    &:hover { background: var(--surface-2); }
+    &[aria-pressed="true"] {
+      background: var(--btn);
+      color: var(--btn-ink);
+    }
+  }
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: $radius-sm;
+  background: transparent;
+  color: var(--text);
+  @include sm { width: 2.4rem; height: 2.4rem; }
+  &:hover { background: var(--surface-2); }
+  svg { width: 1.25rem; height: 1.25rem; }
+}
+
+.menu-btn {
+  @include nav-wide { display: none; }
+}
+
+// ───── Bo'limlar ─────
+.section {
+  padding: $s7 0;
+  @include md { padding: $s8 0; }
+  &--alt { background: var(--surface-2); }
+  &__head {
+    margin-bottom: $s6;
+    h2 {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      padding-bottom: $s3;
+      font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent) 0 4.5rem, var(--line) 4.5rem 100%);
+      }
+    }
+  }
+  &__more {
+    margin-top: $s6;
+    text-align: center;
+  }
+}
+
+// ───── Pastki qism ─────
+.site-footer {
+  background: $board-deep;
+  color: $chalk;
+  border-top: 6px solid $wood-dark;
+  padding: $s6 0;
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $s3 $s5;
+  }
+  p { margin: 0; opacity: 0.85; font-size: 0.95rem; }
+  a { color: $chalk-yellow; }
+}
+
+.to-top {
+  position: fixed;
+  right: $s4;
+  bottom: $s4;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  background: var(--btn);
+  color: var(--btn-ink);
+  border-color: transparent;
+  &:hover { background: var(--btn); filter: brightness(1.1); }
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}

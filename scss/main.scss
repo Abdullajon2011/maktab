@@ -1,0 +1,10 @@
+// 43-maktab sayti stillari. Kompilyatsiya: npm run sass
+@use "variables" as *;
+@use "mixins" as *;
+@use "theme" as *;
+@use "base" as *;
+@use "layout" as *;
+@use "components" as *;
+@use "sections" as *;
+@use "motion" as *;
+@use "admin" as *;

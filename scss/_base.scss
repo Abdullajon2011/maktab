@@ -1,0 +1,96 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  @include reduced-motion {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: $font-body;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 $s3;
+  font-family: $font-head;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+p { margin: 0 0 $s4; }
+
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+
+img, svg { max-width: 100%; }
+img { display: block; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+[hidden] { display: none !important; }
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible { @include focus-ring; }
+
+.container {
+  width: calc(100% - 2rem);
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.visually-hidden { @include visually-hidden; }
+
+.skip {
+  position: absolute;
+  left: $s4;
+  top: -4rem;
+  z-index: 100;
+  padding: $s2 $s4;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: $radius-sm;
+  &:focus { top: $s3; }
+}
+
+.prose {
+  max-width: 66ch;
+  p:last-child { margin-bottom: 0; }
+}
+
+.empty {
+  padding: $s6 $s4;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: $radius;
+}
